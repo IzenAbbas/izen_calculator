@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:izen_calculator/logic.dart';
 
-class Calculator extends StatefulWidget {
-  const Calculator({super.key});
+class CalculatorLandscape extends StatefulWidget {
+  const CalculatorLandscape({super.key});
 
   @override
-  State<Calculator> createState() => _CalculatorState();
+  State<CalculatorLandscape> createState() => _CalculatorLandscapeState();
 }
 
-class _CalculatorState extends State<Calculator> {
+class _CalculatorLandscapeState extends State<CalculatorLandscape> {
   String answer = '';
   bool isLight = true;
 
@@ -72,49 +72,19 @@ class _CalculatorState extends State<Calculator> {
       backgroundColor: isLight ? Colors.white : Colors.black,
       body: Center(
         child: Container(
-          width: 800,
           color: isLight
               ? const Color.fromARGB(255, 243, 243, 243)
               : const Color.fromARGB(255, 32, 32, 32),
-          child: Column(
+          child: Row(
             children: [
               Expanded(
-                flex: 2,
-                child: Container(
-                  width: double.infinity,
-                  margin: const EdgeInsets.all(10),
-                  decoration: BoxDecoration(
-                    border: Border.all(
-                      width: 2,
-                      color: isLight ? Colors.black : Colors.white,
-                    ),
-                    borderRadius: BorderRadius.circular(5),
-                  ),
-                  child: SingleChildScrollView(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        Text(
-                          answer,
-                          style: TextStyle(
-                            fontSize: 37,
-                            color: isLight ? Colors.black : Colors.white,
-                          ),
-                          textAlign: TextAlign.left,
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-              Expanded(
-                flex: 6,
+                flex: 3,
                 child: Padding(
                   padding: const EdgeInsets.only(
                     bottom: 10.0,
                     right: 10.0,
                     left: 10.0,
+                    top: 10.0,
                   ),
                   child: Column(
                     mainAxisSize: MainAxisSize.max,
@@ -365,6 +335,36 @@ class _CalculatorState extends State<Calculator> {
                         ),
                       ),
                     ],
+                  ),
+                ),
+              ),
+              Expanded(
+                flex: 2,
+                child: Container(
+                  height: double.infinity,
+                  margin: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    border: Border.all(
+                      width: 2,
+                      color: isLight ? Colors.black : Colors.white,
+                    ),
+                    borderRadius: BorderRadius.circular(5),
+                  ),
+                  child: SingleChildScrollView(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Text(
+                          answer,
+                          style: TextStyle(
+                            fontSize: 37,
+                            color: isLight ? Colors.black : Colors.white,
+                          ),
+                          textAlign: TextAlign.right,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
